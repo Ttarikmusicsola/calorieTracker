@@ -1,0 +1,9 @@
+node_modules
+.expo
+dist
+build
+android
+ios
+coverage
+*.log
+package-lock.json
