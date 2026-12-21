@@ -4,6 +4,7 @@ Ta dokument je celovit oblikovni, funkcionalni in tehnični načrt za mobilno An
 
 > [!IMPORTANT]
 > **Pogoji za pozitivno oceno (obvezno jedro):**
+>
 > - **O2 (Lokalna baza):** SQLite (`expo-sqlite`) s 4 povezanimi tabelami (`uporabniki`, `zivila`, `dnevnik_prehrane`, `dnevni_cilji`) in indeksi.
 > - **O3 (Zunanja API-ja):** Open Food Facts + USDA FoodData Central s 30-dnevnim lokalnim predpomnjenjem in obravnavo napak.
 > - **O4 (Build na napravi):** Samostojen Android build (EAS Build ali lokalni Android Studio) nameščen na telefonu (Expo Go samo med razvojem).
@@ -18,11 +19,11 @@ Ta dokument je celovit oblikovni, funkcionalni in tehnični načrt za mobilno An
 
 ### Matrika obsega
 
-| Kategorija | Funkcionalnosti | Prioriteta |
-| :--- | :--- | :---: |
-| **Jedro (obvezno)** | Ročni vnos hrane, skeniranje črtnih kod, prenos in 30-dnevno predpomnjenje iz 2 API-jev, spremljanje kalorij in makrohranil (B, OH, M), dnevni cilji, prikaz dnevnega napredka, preračun na grame, hitro lokalno iskanje, SQLite (4 tabele), testi (Jest), ESLint/Prettier/CI, `ARCHITECTURE.md`, samostojen Android build | **P** |
-| **Dodatki (fazno)** | Mikrohranila (vitamin C, železo, kalcij), zgodovina prehrane po dnevih, statistika prehrane (grafi), vključeni recepti, prilagajanje različnim velikostim zaslonov, sinhronizacija podatkov med napravami | **D** |
-| **Izven obsega** | Družbeno omrežje in deljenje dnevnikov, povezovanje z drugimi fitnes aplikacijami, naročnine, AI slikanje hrane, prilagajanje izgleda, **temni način**, pametna priporočila za prehrano | **N** |
+| Kategorija          | Funkcionalnosti                                                                                                                                                                                                                                                                                                            | Prioriteta |
+| :------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------: |
+| **Jedro (obvezno)** | Ročni vnos hrane, skeniranje črtnih kod, prenos in 30-dnevno predpomnjenje iz 2 API-jev, spremljanje kalorij in makrohranil (B, OH, M), dnevni cilji, prikaz dnevnega napredka, preračun na grame, hitro lokalno iskanje, SQLite (4 tabele), testi (Jest), ESLint/Prettier/CI, `ARCHITECTURE.md`, samostojen Android build |   **P**    |
+| **Dodatki (fazno)** | Mikrohranila (vitamin C, železo, kalcij), zgodovina prehrane po dnevih, statistika prehrane (grafi), vključeni recepti, prilagajanje različnim velikostim zaslonov, sinhronizacija podatkov med napravami                                                                                                                  |   **D**    |
+| **Izven obsega**    | Družbeno omrežje in deljenje dnevnikov, povezovanje z drugimi fitnes aplikacijami, naročnine, AI slikanje hrane, prilagajanje izgleda, **temni način**, pametna priporočila za prehrano                                                                                                                                    |   **N**    |
 
 ---
 
@@ -32,22 +33,22 @@ Aplikacija uporablja **enotno svetlo temo ("Sveža fitnes zelena")**. Temni nač
 
 ### Barvna paleta
 
-| Vloga | Barva | HEX koda | Uporaba |
-| :--- | :--- | :--- | :--- |
-| **Ozadje zaslona** | Svetlo sivo-zelena | `#F6F9F7` | Osnovno ozadje vseh zaslonov |
-| **Površina / Kartice** | Čista bela | `#FFFFFF` | Kartice obrokov, vrstica grafov, obrazci |
-| **Obrobe kartic** | Nežna sivo-zelena | `#E2EBE6` | 1px obroba za jasen kontrast brez težkih senc |
-| **Primarna (Brand)** | Smaragdno zelena | `#10B981` | Glavni gumbi, aktivni zavihki, sredinski gumb Skener |
-| **Primarna (Pritisnjena)** | Temno smaragdna | `#059669` | Aktivno stanje gumbov |
-| **Primarna (Mehka)** | Menta | `#ECFDF5` | Ozadje značk, aktivnih filtrov in poudarkov |
-| **Graf: Kalorije** | Smaragdno zelena | `#10B981` | 1. krožni graf (ob prekoračitvi > 105 % preklopi na `#EF4444`) |
-| **Graf: Beljakovine (B)** | Športno modra | `#3B82F6` | 2. krožni graf in oznake beljakovin |
-| **Graf: Ogljikovi hidrati (OH)** | Jantarna | `#F59E0B` | 3. krožni graf in oznake OH |
-| **Graf: Maščobe (M)** | Vijolična | `#8B5CF6` | 4. krožni graf in oznake maščob |
-| **Besedilo (Primarno)** | Temno grafitna | `#111827` | Naslovi, številke, imena živil |
-| **Besedilo (Sekundarno)** | Srednje siva | `#6B7280` | Grami, podnapisi, znamke izdelkov |
-| **Status: Napaka / Brisanje** | Rdeča | `#EF4444` | Napake API-ja, prekoračitev, brisanje vnosa |
-| **Status: Opozorilo / Offline** | Oranžna | `#F59E0B` | Opozorilo o pomanjkanju interneta ali nepopolnih podatkih |
+| Vloga                            | Barva              | HEX koda  | Uporaba                                                        |
+| :------------------------------- | :----------------- | :-------- | :------------------------------------------------------------- |
+| **Ozadje zaslona**               | Svetlo sivo-zelena | `#F6F9F7` | Osnovno ozadje vseh zaslonov                                   |
+| **Površina / Kartice**           | Čista bela         | `#FFFFFF` | Kartice obrokov, vrstica grafov, obrazci                       |
+| **Obrobe kartic**                | Nežna sivo-zelena  | `#E2EBE6` | 1px obroba za jasen kontrast brez težkih senc                  |
+| **Primarna (Brand)**             | Smaragdno zelena   | `#10B981` | Glavni gumbi, aktivni zavihki, sredinski gumb Skener           |
+| **Primarna (Pritisnjena)**       | Temno smaragdna    | `#059669` | Aktivno stanje gumbov                                          |
+| **Primarna (Mehka)**             | Menta              | `#ECFDF5` | Ozadje značk, aktivnih filtrov in poudarkov                    |
+| **Graf: Kalorije**               | Smaragdno zelena   | `#10B981` | 1. krožni graf (ob prekoračitvi > 105 % preklopi na `#EF4444`) |
+| **Graf: Beljakovine (B)**        | Športno modra      | `#3B82F6` | 2. krožni graf in oznake beljakovin                            |
+| **Graf: Ogljikovi hidrati (OH)** | Jantarna           | `#F59E0B` | 3. krožni graf in oznake OH                                    |
+| **Graf: Maščobe (M)**            | Vijolična          | `#8B5CF6` | 4. krožni graf in oznake maščob                                |
+| **Besedilo (Primarno)**          | Temno grafitna     | `#111827` | Naslovi, številke, imena živil                                 |
+| **Besedilo (Sekundarno)**        | Srednje siva       | `#6B7280` | Grami, podnapisi, znamke izdelkov                              |
+| **Status: Napaka / Brisanje**    | Rdeča              | `#EF4444` | Napake API-ja, prekoračitev, brisanje vnosa                    |
+| **Status: Opozorilo / Offline**  | Oranžna            | `#F59E0B` | Opozorilo o pomanjkanju interneta ali nepopolnih podatkih      |
 
 ### Tipografija, razmiki in ergonomija
 
@@ -63,10 +64,11 @@ Aplikacija uporablja **enotno svetlo temo ("Sveža fitnes zelena")**. Temni nač
 ### Navigacijska shema
 
 Spodnja vrstica združuje pregledno navigacijo in takojšen dostop do kamere:
+
 - **V jedru (P):** 3 zavihki (`Dan`, `Živila`, `Cilji`) + velik izstopajoči sredinski zeleni gumb (**Skener / +**), ki z enim dotikom odpre skener črtne kode (in omogoča takojšen preklop na ročni vnos).
 - **Z vključenimi dodatki (D):** Za popolno simetrijo okoli sredinskega gumba je v spodnji vrstici idealna postavitev **2 levo + sredinski gumb + 2 desno**:
   `[ Dan ]` `[ Živila ]` `( 📷 Skener )` `[ Statistika ]` `[ Cilji ]`
-  *(Če želiš strogo ostati pri 3 zavihkih tudi z dodatki, se Statistika enostavno odpre prek gumba v glavi zaslona `Dan`.)*
+  _(Če želiš strogo ostati pri 3 zavihkih tudi z dodatki, se Statistika enostavno odpre prek gumba v glavi zaslona `Dan`.)_
 
 ### 3.1 Zaslon: Pregled dneva (`Dan`)
 
@@ -103,6 +105,7 @@ Glavni zaslon aplikacije. Na vrhu je kompaktna kartica s **4 krožnimi grafi v e
 ```
 
 **Interakcije na zaslonu `Dan`:**
+
 - Klik na `[+]` ob posameznem obroku (npr. Kosilo) odpre iskanje/skener s že **predizbranim obrokom** (`kosilo`).
 - Klik na obstoječo postavko odpre modal za urejanje gramov ali brisanje vnosa.
 - Puščici `<` in `>` ter ikona koledarja preklapljajo med preteklimi dnevi (Dodatek: Zgodovina).
@@ -126,8 +129,9 @@ Glavni zaslon aplikacije. Na vrhu je kompaktna kartica s **4 krožnimi grafi v e
 ```
 
 **Ob zaznavi črtne kode:**
+
 1. Skener se začasno zaklene (prepreči dvojno branje) in sproži nežen haptični odziv.
-2. Pokaže se kompakten indikator nalaganja (*"Iščem izdelek..."*).
+2. Pokaže se kompakten indikator nalaganja (_"Iščem izdelek..."_).
 3. Če je izdelek najden (v SQLite ali prek Open Food Facts API), se takoj odpre **Modal za dodajanje obroka**.
 4. Če izdelka ni ali ni interneta, se prikaže jasno obvestilo z gumbom **"Dodaj ročno"**, ki odpre obrazec za ročni vnos s že predizpolnjeno črtno kodo.
 
@@ -158,7 +162,7 @@ Skupna komponenta za skener, iskanje in recepte:
 - **Preklopnik (3 zavihki na vrhu zaslona):**
   1. **Lokalna živila:** Predpomnjeni izdelki iz API-ja in ročno dodana živila (z oznako vira `API` ali `Ročno`).
   2. **USDA iskanje:** Iskanje osnovnih živil brez embalaže (meso, sadje, zelenjava) neposredno prek USDA FoodData Central API; ob izbiri se živilo shrani lokalno za naslednjič.
-  3. **Recepti (Dodatek D):** Seznam uporabnikovih receptov (npr. *Beljakovinski smoothie*, *Piščanec z rižem*). Klik na recept omogoči dodajanje celotne porcije ali deleža (npr. `0.5` ali `1` porcija) v dnevnik.
+  3. **Recepti (Dodatek D):** Seznam uporabnikovih receptov (npr. _Beljakovinski smoothie_, _Piščanec z rižem_). Klik na recept omogoči dodajanje celotne porcije ali deleža (npr. `0.5` ali `1` porcija) v dnevnik.
 - **Gumb `+ Novo živilo` (ali `+ Nov recept`):** Odpre čist obrazec za ročni vnos živila (naziv, znamka, črtna koda opcijsko, vrednosti na 100 g: kcal, B, OH, M + zložljiv razdelek za Vitamin C, Železo, Kalcij).
 
 ### 3.5 Zaslon: Statistika (`Statistika` – Dodatek D)
@@ -409,11 +413,11 @@ sequenceDiagram
 
 ### 5.4 Matrika obravnave napak (vseh 4 scenarijev iz PDF-ja)
 
-| Scenarij | Odziv aplikacije |
-| :--- | :--- |
-| **Brez interneta / timeout (8 s)** | Najprej preveri lokalno SQLite bazo (tudi če je zapis starejši od 30 dni, ga uporabi z oznako *"lokalni podatki"*). Če izdelka ni, prikaže nevsiljivo obvestilo in gumb **"Dodaj ročno"**. |
-| **Črtne kode ni v API-ju** | Prikaže obvestilo *"Izdelka ni v bazi Open Food Facts"* in neposredno ponudi odprtje ročnega obrazca s predizpolnjeno črtno kodo; po shranjevanju ostane trajno v SQLite. |
-| **Napaka strežnika (HTTP 5xx)** | Samodejno poskusi **še natanko enkrat** (po 1000 ms zamika). Če ponovno spodleti, javi napako in ponudi ročni vnos. |
+| Scenarij                                         | Odziv aplikacije                                                                                                                                                                                                |
+| :----------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Brez interneta / timeout (8 s)**               | Najprej preveri lokalno SQLite bazo (tudi če je zapis starejši od 30 dni, ga uporabi z oznako _"lokalni podatki"_). Če izdelka ni, prikaže nevsiljivo obvestilo in gumb **"Dodaj ročno"**.                      |
+| **Črtne kode ni v API-ju**                       | Prikaže obvestilo _"Izdelka ni v bazi Open Food Facts"_ in neposredno ponudi odprtje ročnega obrazca s predizpolnjeno črtno kodo; po shranjevanju ostane trajno v SQLite.                                       |
+| **Napaka strežnika (HTTP 5xx)**                  | Samodejno poskusi **še natanko enkrat** (po 1000 ms zamika). Če ponovno spodleti, javi napako in ponudi ročni vnos.                                                                                             |
 | **Manjkajoče vrednosti (npr. brez mikrohranil)** | Parser manjkajoča polja nastavi na `null` (mikrohranila) ali opozori pri manjkajočih makrih; aplikacija se nikoli ne sesuje (`NaN` in `undefined` sta strogo preprečena), uporabnik lahko vrednosti dopiše sam. |
 
 ---
@@ -506,6 +510,7 @@ calorieTracker/
 Razvoj je razdeljen v **7 zaporednih faz**. Faze 0–5 v celoti izpolnijo vse obvezne pogoje za pozitivno oceno (**O2, O3, O4** + testi + CI), fazi 6 in 7 pa nadgradita aplikacijo z vsemi dodatki (**D**).
 
 ### Faza 0: Inicializacija, Git tok, slog kode in CI
+
 - **Cilj:** Čisto okolje, kjer vsak push samodejno preveri kakovost kode.
 - **Naloge:**
   1. Ustvari Expo projekt s TypeScript + Expo Router predlogo (`npx create-expo-app`).
@@ -515,6 +520,7 @@ Razvoj je razdeljen v **7 zaporednih faz**. Faze 0–5 v celoti izpolnijo vse ob
   5. Pripravi začetno datoteko `ARCHITECTURE.md` in `.env.example`.
 
 ### Faza 1: Lokalna baza SQLite (O2) in jedrni izračuni
+
 - **Cilj:** Delujoča baza s 4 tabelami in 100 % stestirana matematika hranil.
 - **Naloge:**
   1. Namesti `expo-sqlite` in napiši `src/db/database.ts` z ustvarjanjem vseh 4 tabel, tujimi ključi (`PRAGMA foreign_keys = ON`) in 3 indeksi.
@@ -527,6 +533,7 @@ Razvoj je razdeljen v **7 zaporednih faz**. Faze 0–5 v celoti izpolnijo vse ob
   5. Napiši **Jest unit teste** za `nutritionCalc.ts`.
 
 ### Faza 2: Zunanja API-ja, predpomnjenje in napake (O3)
+
 - **Cilj:** Zanesljiv prenos izdelkov iz obeh API-jev, ki nikoli ne sesuje aplikacije.
 - **Naloge:**
   1. Implementiraj `httpClient.ts` z `AbortController` (timeout 8 s) in natanko 1 ponovnim poskusom pri napakah `5xx`.
@@ -540,9 +547,10 @@ Razvoj je razdeljen v **7 zaporednih faz**. Faze 0–5 v celoti izpolnijo vse ob
      - strežniška napaka 500 -> uspešen 2. poskus (retry) in neuspešen 2. poskus -> fallback.
 
 ### Faza 3: UI tema in jedrni zasloni (Pregled dneva, Živila, Cilji)
+
 - **Cilj:** Celoten uporabniški vmesnik za ročno beleženje in spremljanje napredka.
 - **Naloge:**
-  1. Ustvari `src/theme/theme.ts` z vsemi barvami palete *Sveža fitnes zelena*.
+  1. Ustvari `src/theme/theme.ts` z vsemi barvami palete _Sveža fitnes zelena_.
   2. Zgradi spodnjo navigacijo v `app/(tabs)/_layout.tsx` z izstopajočim sredinskim zelenim gumbom.
   3. Zgradi komponento `MacroRing.tsx` (z `react-native-svg`) in `MacroSummaryRow.tsx` (4 kompaktni krožni grafi v eni vrstici).
   4. Zgradi zaslon `Dan`: kartica 4 krožnih grafov + 4 kartice obrokov (`Zajtrk`, `Kosilo`, `Večerja`, `Malica`) + urejanje/brisanje vnosov.
@@ -552,6 +560,7 @@ Razvoj je razdeljen v **7 zaporednih faz**. Faze 0–5 v celoti izpolnijo vse ob
   8. Napiši **komponentna Jest testa**: prikaz napredka na `MacroSummaryRow` in dodajanje živila prek ročnega obrazca.
 
 ### Faza 4: Skener črtnih kod in celoten pretok
+
 - **Cilj:** Delujoče skeniranje v živo od kamere do posodobljenih krožnih grafov.
 - **Naloge:**
   1. Namesti `expo-camera` in `expo-haptics`, nastavi Android dovoljenje `CAMERA` v `app.json`.
@@ -560,6 +569,7 @@ Razvoj je razdeljen v **7 zaporednih faz**. Faze 0–5 v celoti izpolnijo vse ob
   4. Posodobi `ARCHITECTURE.md` z dejansko končno strukturo in opisom toka skeniranja.
 
 ### Faza 5: Samostojen Android Build (O4) in verifikacija na napravi
+
 - **Cilj:** Nameščena samostojna `.apk` aplikacija na fizičnem Android telefonu.
 - **Naloge:**
   1. Nastavi `eas.json` s profilom `preview` (`"buildType": "apk"`).
@@ -571,6 +581,7 @@ Razvoj je razdeljen v **7 zaporednih faz**. Faze 0–5 v celoti izpolnijo vse ob
      - ponovni zagon aplikacije -> vsi vnosi in cilji morajo ostati shranjeni.
 
 ### Faza 6: Dodatki (D) – Mikrohranila, Zgodovina po dnevih in Statistika
+
 - **Cilj:** Poglobljen vpogled v prehrano skozi čas.
 - **Naloge:**
   1. **Mikrohranila:** Dodaj zložljiv odsek pod 4 krožnimi grafi za Vitamin C, Železo in Kalcij (izračunano iz dnevnega vnosa; manjkajoči podatki se prikažejo pregledno kot "ni podatka za X izdelkov").
@@ -578,11 +589,12 @@ Razvoj je razdeljen v **7 zaporednih faz**. Faze 0–5 v celoti izpolnijo vse ob
   3. **Statistika (`stats.tsx`):** Dodaj 7-dnevni in 30-dnevni stolpčni graf kalorij (`react-native-svg`), črto povprečja/cilja in odstotke makrohranil.
 
 ### Faza 7: Dodatki (D) – Recepti, Odzivnost zaslonov in Sinhronizacija
+
 - **Cilj:** Zaključeni vsi dodatki iz PDF-ja.
 - **Naloge:**
   1. **Recepti:** Dodaj zavihek `Recepti` znotraj zaslona `Živila`. Uporabnik izbere sestavine iz lokalnih/USDA živil, določi grame in število porcij; aplikacija izračuna hranilno vrednost na porcijo in omogoči enostaven vpis v dnevnik.
   2. **Prilagajanje različnim zaslonom:** Preveri postavitev na manjših (5.5") in večjih (6.7"+) zaslonih — uporabi `SafeAreaView`, dinamično širino krožnih grafov (`useWindowDimensions`), `ScrollView`/`FlatList` brez odrezanih gumbov in `KeyboardAvoidingView` pri vnosnih obrazcih.
-  3. **Sinhronizacija med napravami:** Offline-first pristop — SQLite ostane glavni vir resnice, vsaka sprememba ima `updated_at` in `sync_status` (`pending` / `synced`). Ob vzpostavitvi povezave in prijavi (npr. Supabase Auth + Postgres ali Firebase Firestore) `syncService.ts` sinhronizira nesinhronizirane zapise s strategijo *last-write-wins* in varno hrani žetone v `expo-secure-store`.
+  3. **Sinhronizacija med napravami:** Offline-first pristop — SQLite ostane glavni vir resnice, vsaka sprememba ima `updated_at` in `sync_status` (`pending` / `synced`). Ob vzpostavitvi povezave in prijavi (npr. Supabase Auth + Postgres ali Firebase Firestore) `syncService.ts` sinhronizira nesinhronizirane zapise s strategijo _last-write-wins_ in varno hrani žetone v `expo-secure-store`.
 
 ---
 
@@ -602,6 +614,7 @@ Razvoj je razdeljen v **7 zaporednih faz**. Faze 0–5 v celoti izpolnijo vse ob
 ### Kontrolni seznam pri uporabi AI (točka 7 PDF-ja)
 
 Pri vsakem večjem delu kode, ki ga generira AI:
+
 1. **Ročni pregled enot in robnih primerov:** posebej preveri `kcal` vs. `kJ`, `g` vs. `mg` pri mikrohranilih ter obravnavo `null`/`undefined`.
 2. **Lokalna verifikacija:** `npm run lint`, `npm test`, `npx tsc --noEmit`.
 3. **Test na pravih podatkih:** preveri vsaj na 2–3 resničnih črtnih kodah izdelkov iz slovenskih trgovin in primerjaj z deklaracijo na embalaži.
